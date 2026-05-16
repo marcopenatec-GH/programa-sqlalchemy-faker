@@ -67,3 +67,20 @@ La tabla `personas_marco` contiene:
 
 ```bash
 python -m venv .venv
+
+### 2. Activar entrono virtual
+.venv\Scripts\activate
+
+### 3. Instalar dependencias
+pip install -r requirements.txt
+
+### 4. Configurar archivo .env
+Agregar:
+DATABASE_URL=mysql+pymysql://usuario:password@localhost:3306/nombre_bd
+
+### 5. Ejecutar prueba de conexión
+python test_connection.py
+
+### 6. Ejecutar el script principal
+python U3_Actividad3.py
+
