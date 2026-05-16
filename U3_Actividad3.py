@@ -34,16 +34,18 @@ personas = Table(
     Column("fecha_nacimiento", Date)
 )
 
-
+# Creando conexión con MySQL
 def get_engine():
     return create_engine(DATABASE_URL)
 
 
+# creando la tabla personas_marco en la base de datos
 def create_table(engine):
     metadata.create_all(engine)
     print("Tabla creada correctamente")
 
 
+# el pepe -- no jaja, generamos datos falsos con faker
 def generate_fake_data(cantidad=100000):
     datos = []
 
@@ -62,6 +64,7 @@ def generate_fake_data(cantidad=100000):
     return datos
 
 
+# Insertamos los datos generados en la tabla personas_marco
 def insert_data(engine, datos):
     with engine.connect() as connection:
         connection.execute(personas.insert(), datos)
@@ -70,6 +73,7 @@ def insert_data(engine, datos):
     print("Inserción de datos completada: 100000 registros fueron agregados correctamente")
 
 
+# La función principal ! 
 def main():
     engine = get_engine()
     create_table(engine)
