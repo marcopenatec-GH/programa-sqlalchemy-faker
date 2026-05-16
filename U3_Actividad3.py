@@ -67,7 +67,7 @@ def insert_data(engine, datos):
         connection.execute(personas.insert(), datos)
         connection.commit()
 
-    print("100000 registros insertados correctamente")
+    print("Inserción de datos completada: 100000 registros fueron agregados correctamente")
 
 
 def main():
