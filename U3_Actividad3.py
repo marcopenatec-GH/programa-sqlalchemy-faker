@@ -1,0 +1,83 @@
+import os
+from faker import Faker
+from dotenv import load_dotenv
+from sqlalchemy import (
+    create_engine,
+    MetaData,
+    Table,
+    Column,
+    Integer,
+    String,
+    Date
+)
+
+# cargamos las variables de entorno
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+# faker con nacionalidad colombiana
+fake = Faker("es_CO")
+
+metadata = MetaData()
+
+personas = Table(
+    "personas_marco",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("nombre", String(100)),
+    Column("correo", String(100)),
+    Column("telefono", String(50)),
+    Column("ciudad", String(100)),
+    Column("direccion", String(200)),
+    Column("empresa", String(100)),
+    Column("fecha_nacimiento", Date)
+)
+
+
+def get_engine():
+    return create_engine(DATABASE_URL)
+
+
+def create_table(engine):
+    metadata.create_all(engine)
+    print("Tabla creada correctamente")
+
+
+def generate_fake_data(cantidad=100000):
+    datos = []
+
+    for _ in range(cantidad):
+        datos.append({
+            "nombre": fake.name(),
+            "correo": fake.email(),
+            "telefono": fake.phone_number(),
+            "ciudad": fake.city(),
+            "direccion": fake.address(),
+            "empresa": fake.company(),
+            "fecha_nacimiento": fake.date_of_birth()
+        })
+
+    print("Datos generados correctamente")
+    return datos
+
+
+def insert_data(engine, datos):
+    with engine.connect() as connection:
+        connection.execute(personas.insert(), datos)
+        connection.commit()
+
+    print("100000 registros insertados correctamente")
+
+
+def main():
+    engine = get_engine()
+    create_table(engine)
+
+    datos = generate_fake_data()
+
+    insert_data(engine, datos)
+
+
+if __name__ == "__main__":
+    main()
