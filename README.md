@@ -1,34 +1,69 @@
-# Actividad SQLAlchemy + Faker + MySQL
+# Proyecto: Generación masiva de datos con SQLAlchemy y Faker - Actividad 3
 
-Este proyecto fue desarrollado en Python utilizando SQLAlchemy y Faker para crear y poblar una base de datos MySQL con 100.000 registros falsos.
+Este proyecto fue desarrollado como parte de la actividad académica de Bases de Datos en relación a Python y MySQL.
 
-## Tecnologías utilizadas
+El objetivo principal fue crear un script en Python que permitiera conectarse a una base de datos MySQL utilizando SQLAlchemy y poblarla con 100.000 registros falsos generados automáticamente mediante la librería Faker.
+
+## Objetivos del proyecto
+
+- Conectarse a MySQL mediante SQLAlchemy
+- Crear una tabla automáticamente
+- Generar datos falsos de prueba
+- Insertar 100.000 registros de manera eficiente
+- Gestionar el proyecto utilizando Git y GitHub
+
+## Tecnologías y librerias utilizadas
 
 - Python
 - SQLAlchemy
 - Faker
 - MySQL
 - DBeaver
-- Git/GitHub
+- Git
+- GitHub
+- python-dotenv
 
-## Estructura del proyecto
+## Estructura del proyecto o actividad
 
-- U3_Actividad3.py → script principal
-- test_connection.py → prueba de conexión
-- .env.example → ejemplo de variables de entorno
-- requirements.txt → dependencias
+### U3_Actividad3.py
+Script principal encargado de:
 
-## Cómo ejecutar
+- conectarse a la base de datos
+- crear la tabla
+- generar registros falsos
+- insertar los datos masivamente
 
-1. Crear entorno virtual
-2. Instalar dependencias:
-pip install -r requirements.txt
+### test_connection.py
+Permite verificar que la conexión con MySQL funciona correctamente.
 
-3. Configurar archivo .env
+### .env
+Contiene las credenciales reales de conexión (no se sube al repositorio).
 
-4. Ejecutar:
-python U3_Actividad3.py
+### .env.example
+Ejemplo de configuración para otros usuarios.
 
-## Resultado
+### requirements.txt
+Lista de dependencias utilizadas.
 
-Se insertaron correctamente 100.000 registros en MySQL.
+### .gitignore
+Evita subir archivos sensibles o innecesarios.
+
+## Estructura de la tabla
+
+La tabla `personas_marco` contiene:
+
+- id
+- nombre
+- correo
+- telefono
+- ciudad
+- direccion
+- empresa
+- fecha_nacimiento
+
+## Cómo ejecutar el proyecto
+
+### 1. Crear entorno virtual
+
+```bash
+python -m venv .venv
